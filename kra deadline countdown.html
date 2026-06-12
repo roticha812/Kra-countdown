@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KRA Filing Deadline Countdown</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#001f54,#003f88);
+    color:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    padding:20px;
+}
+
+.container{
+    width:100%;
+    max-width:900px;
+    background:white;
+    color:#002855;
+    border-radius:20px;
+    padding:30px;
+    text-align:center;
+    box-shadow:0 10px 30px rgba(0,0,0,0.3);
+}
+
+.logo{
+    font-size:50px;
+}
+
+h1{
+    color:#002855;
+    margin-top:10px;
+    margin-bottom:10px;
+}
+
+.notice{
+    font-size:20px;
+    color:#555;
+    margin-bottom:25px;
+}
+
+.countdown{
+    display:flex;
+    justify-content:center;
+    gap:15px;
+    flex-wrap:wrap;
+    margin-bottom:25px;
+}
+
+.card{
+    background:#002855;
+    color:white;
+    width:150px;
+    padding:20px;
+    border-radius:15px;
+}
+
+.number{
+    font-size:55px;
+    font-weight:bold;
+}
+
+.label{
+    font-size:16px;
+    text-transform:uppercase;
+}
+
+.deadline{
+    background:#ffc107;
+    color:#002855;
+    padding:15px;
+    border-radius:10px;
+    font-size:24px;
+    font-weight:bold;
+    margin-top:20px;
+}
+
+.contact{
+    background:#28a745;
+    color:white;
+    padding:20px;
+    border-radius:12px;
+    margin-top:20px;
+    font-size:24px;
+    font-weight:bold;
+}
+
+.message{
+    margin-top:20px;
+    font-size:18px;
+    color:#444;
+}
+
+.footer{
+    margin-top:15px;
+    color:red;
+    font-weight:bold;
+    font-size:18px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="logo">⏳</div>
+
+<h1>KRA TAX RETURN FILING COUNTDOWN</h1>
+
+<div class="notice">
+File your KRA returns before the deadline and avoid penalties.
+</div>
+
+<div class="countdown">
+
+<div class="card">
+<div id="days" class="number">0</div>
+<div class="label">Days</div>
+</div>
+
+<div class="card">
+<div id="hours" class="number">0</div>
+<div class="label">Hours</div>
+</div>
+
+<div class="card">
+<div id="minutes" class="number">0</div>
+<div class="label">Minutes</div>
+</div>
+
+<div class="card">
+<div id="seconds" class="number">0</div>
+<div class="label">Seconds</div>
+</div>
+
+</div>
+
+<div class="deadline">
+📅 FILING DEADLINE: 30 JUNE 2026
+</div>
+
+<div class="contact">
+📞 NEED HELP WITH KRA RETURNS?<br>
+0757 359 188 / 0714 615 164
+</div>
+
+<div class="message">
+✓ Nil Returns<br>
+✓ Employment Income Returns<br>
+✓ Business Returns<br>
+✓ KRA PIN Services
+</div>
+
+<div class="footer">
+AVOID PENALTIES - FILE TODAY!
+</div>
+
+</div>
+
+<script>
+const deadline = new Date("June 30, 2026 23:59:59").getTime();
+
+function updateCountdown(){
+    const now = new Date().getTime();
+    const distance = deadline - now;
+
+    if(distance < 0){
+        document.body.innerHTML =
+        "<h1 style='color:white;text-align:center'>KRA Filing Deadline Has Passed</h1>";
+        return;
+    }
+
+    const days = Math.floor(distance/(1000*60*60*24));
+    const hours = Math.floor((distance%(1000*60*60*24))/(1000*60*60));
+    const minutes = Math.floor((distance%(1000*60*60))/(1000*60));
+    const seconds = Math.floor((distance%(1000*60))/1000);
+
+    document.getElementById("days").innerHTML = days;
+    document.getElementById("hours").innerHTML = hours;
+    document.getElementById("minutes").innerHTML = minutes;
+    document.getElementById("seconds").innerHTML = seconds;
+}
+
+updateCountdown();
+setInterval(updateCountdown,1000);
+</script>
+
+</body>
+</html>
